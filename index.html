@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Tic Tac Toe</title>
+    <title>Account Deletion - Tic Tac Toe</title>
     <style>
         * {
             margin: 0;
@@ -39,7 +39,7 @@
             color: #34495e;
             margin: 30px 0 15px 0;
             font-size: 1.5em;
-            border-bottom: 2px solid #3498db;
+            border-bottom: 2px solid #e74c3c;
             padding-bottom: 10px;
         }
         
@@ -64,10 +64,30 @@
             color: #555;
         }
         
-        .highlight {
-            background-color: #e8f4fd;
-            padding: 15px;
-            border-left: 4px solid #3498db;
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-left: 4px solid #f39c12;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .info-box {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .steps-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
             margin: 20px 0;
         }
         
@@ -83,6 +103,11 @@
             margin-top: 30px;
             font-style: italic;
             color: #7f8c8d;
+        }
+        
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
         }
         
         @media (max-width: 600px) {
@@ -102,86 +127,108 @@
 </head>
 <body>
     <div class="container">
-        <h1>Privacy Policy</h1>
+        <h1>Account Deletion Information</h1>
         <p><strong>Tic Tac Toe</strong> - Mobile Game Application</p>
         
-        <div class="highlight">
+        <div class="warning-box">
+            <p><strong>⚠️ Important Notice:</strong> This page provides information about data deletion for the Tic Tac Toe mobile application.</p>
+        </div>
+        
+        <div class="info-box">
             <p><strong>Last Updated:</strong> <span id="current-date"></span></p>
         </div>
         
-        <h2>Introduction</h2>
-        <p>Welcome to Tic Tac Toe! This privacy policy explains how we handle your information when you use our mobile game application. We are committed to protecting your privacy and ensuring transparency about our data practices.</p>
+        <h2>Data Storage and Collection</h2>
+        <p>Tic Tac Toe is designed as an <span class="highlight">offline game</span> that operates without requiring user accounts or collecting personal information. Here's what you need to know about your data:</p>
         
-        <h2>Information We Collect</h2>
-        <h3>Local Data Storage</h3>
-        <p>Tic Tac Toe is designed as an offline game and primarily stores data locally on your device:</p>
+        <h3>What Data We Store</h3>
         <ul>
-            <li><strong>Game Preferences:</strong> Settings and preferences are stored locally using SharedPreferences</li>
-            <li><strong>Game Statistics:</strong> Your game scores and statistics are saved locally on your device</li>
-            <li><strong>Game State:</strong> Current game progress is stored temporarily during gameplay</li>
+            <li><strong>Game Preferences:</strong> Settings and preferences saved locally on your device</li>
+            <li><strong>Game Statistics:</strong> Your scores and game history stored locally</li>
+            <li><strong>Temporary Game State:</strong> Current game progress during active gameplay</li>
         </ul>
         
-        <h3>No Personal Information Collection</h3>
-        <p>We do <strong>NOT</strong> collect, store, or transmit any personal information including:</p>
+        <h3>What Data We DON'T Collect</h3>
         <ul>
-            <li>Name, email address, or phone number</li>
-            <li>Location data</li>
-            <li>Device identifiers beyond what's necessary for basic app functionality</li>
-            <li>Any data that could identify you personally</li>
+            <li>No user accounts or registration data</li>
+            <li>No email addresses, names, or personal identifiers</li>
+            <li>No cloud storage or remote data synchronization</li>
+            <li>No analytics or tracking data</li>
+            <li>No location or device identifiers</li>
         </ul>
         
-        <h2>How We Use Information</h2>
-        <p>Since Tic Tac Toe operates primarily offline and doesn't collect personal information, we use locally stored data only to:</p>
+        <h2>Data Deletion Process</h2>
+        <p>Since Tic Tac Toe doesn't collect or store personal information on external servers, data deletion is straightforward and entirely within your control.</p>
+        
+        <div class="steps-box">
+            <h3>How to Delete Your Data</h3>
+            <p><strong>Method 1: Clear App Data (Recommended)</strong></p>
+            <ul>
+                <li>Go to your device's Settings</li>
+                <li>Navigate to Apps or Application Manager</li>
+                <li>Find and select "Tic Tac Toe"</li>
+                <li>Tap on "Storage" or "Storage & cache"</li>
+                <li>Tap "Clear data" or "Clear storage"</li>
+                <li>Confirm the action</li>
+            </ul>
+            
+            <p><strong>Method 2: Uninstall the App</strong></p>
+            <ul>
+                <li>Long-press the Tic Tac Toe app icon</li>
+                <li>Select "Uninstall"</li>
+                <li>Confirm the uninstallation</li>
+                <li><strong>Note:</strong> This will remove the app and all associated data</li>
+            </ul>
+        </div>
+        
+        <h2>What Happens After Deletion</h2>
+        <p>When you delete your app data or uninstall the application:</p>
         <ul>
-            <li>Save your game preferences and settings</li>
-            <li>Maintain game statistics for your personal use</li>
-            <li>Provide a seamless gaming experience</li>
+            <li><strong>All game statistics</strong> will be permanently deleted</li>
+            <li><strong>Game preferences</strong> will be reset to default settings</li>
+            <li><strong>Saved game states</strong> will be lost</li>
+            <li><strong>No data remains</strong> on your device related to the app</li>
+            <li><strong>No data exists</strong> on our servers (we don't store any)</li>
         </ul>
         
-        <h2>Data Sharing and Third Parties</h2>
-        <p><strong>We do not share your information with any third parties.</strong> Tic Tac Toe does not:</p>
+        <h2>Data Recovery</h2>
+        <div class="warning-box">
+            <p><strong>⚠️ Important:</strong> Once data is deleted through the methods above, it <strong>cannot be recovered</strong>. All game progress, statistics, and preferences will be permanently lost.</p>
+        </div>
+        
+        <h2>No Account Deletion Required</h2>
+        <p>Tic Tac Toe does not use user accounts, so there's no account deletion process. Your data exists only on your device and is completely under your control.</p>
+        
+        <h2>Privacy Compliance</h2>
+        <p>This data deletion process complies with:</p>
         <ul>
-            <li>Sell or rent your personal information</li>
-            <li>Share data with advertisers</li>
-            <li>Use third-party analytics services that collect personal data</li>
-            <li>Integrate with social media platforms for data sharing</li>
+            <li><strong>GDPR Article 17:</strong> Right to erasure ("right to be forgotten")</li>
+            <li><strong>CCPA:</strong> California Consumer Privacy Act requirements</li>
+            <li><strong>Google Play Policy:</strong> Data deletion requirements</li>
         </ul>
-        
-        <h2>Data Security</h2>
-        <p>We implement appropriate security measures to protect your locally stored data:</p>
-        <ul>
-            <li>All game data is stored securely on your device</li>
-            <li>No data is transmitted over networks without your explicit consent</li>
-            <li>The app follows mobile security best practices</li>
-        </ul>
-        
-        <h2>Children's Privacy</h2>
-        <p>Tic Tac Toe is suitable for users of all ages, including children. Since we don't collect personal information, we comply with children's privacy protection regulations by design. No personal information is collected from children under any circumstances.</p>
-        
-        <h2>Your Rights and Choices</h2>
-        <p>Since we don't collect personal information, you have full control over your data:</p>
-        <ul>
-            <li><strong>Access:</strong> You can access all your game data through the app interface</li>
-            <li><strong>Deletion:</strong> You can clear all app data through your device settings</li>
-            <li><strong>Opt-out:</strong> You can simply uninstall the app to remove all data</li>
-        </ul>
-        
-        <h2>Changes to This Privacy Policy</h2>
-        <p>We may update this privacy policy from time to time. Any changes will be reflected in this document, and the "Last Updated" date will be modified accordingly. We encourage you to review this policy periodically.</p>
         
         <h2>Contact Information</h2>
         <div class="contact-info">
-            <p>If you have any questions about this privacy policy or our data practices, please contact us:</p>
+            <p>If you have questions about data deletion or need assistance:</p>
             <ul>
                 <li><strong>App Name:</strong> Tic Tac Toe</li>
                 <li><strong>Version:</strong> 1.0.0</li>
                 <li><strong>Type:</strong> Offline Mobile Game</li>
+                <li><strong>Data Storage:</strong> Local device storage only</li>
             </ul>
-            <p>This privacy policy is designed to be transparent about our commitment to your privacy while providing an enjoyable gaming experience.</p>
+            <p>Since we don't collect personal information, there's no need to contact us for data deletion requests. You have complete control over your data through your device settings.</p>
         </div>
         
+        <h2>Google Play Store Compliance</h2>
+        <p>This information is provided to comply with Google Play Store requirements for:</p>
+        <ul>
+            <li>Data deletion transparency</li>
+            <li>User data control information</li>
+            <li>Privacy policy accessibility</li>
+        </ul>
+        
         <div class="last-updated">
-            <p>This privacy policy was created on May 2, 2026, and applies to the Tic Tac Toe mobile application.</p>
+            <p>This account deletion information was created on May 2, 2026, and applies to the Tic Tac Toe mobile application.</p>
         </div>
     </div>
     
