@@ -2,18 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "privacy-policy.html",
+      "src": "index.html",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     {
       "src": "/",
-      "dest": "/privacy-policy.html"
-    },
-    {
-      "src": "/privacy-policy",
-      "dest": "/privacy-policy.html"
+      "dest": "/index.html"
     }
   ],
   "cleanUrls": true,
