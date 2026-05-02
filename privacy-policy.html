@@ -1,197 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Tic Tac Toe</title>
+    <title>Tic Tac Toe</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-            padding: 20px;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
         }
-        
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
+            text-align: center;
             padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
-        
         h1 {
-            color: #2c3e50;
+            font-size: 4em;
             margin-bottom: 20px;
-            font-size: 2.5em;
-            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
-        
-        h2 {
-            color: #34495e;
-            margin: 30px 0 15px 0;
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 10px;
+            margin: 30px auto;
+            justify-content: center;
+        }
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cell:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        .x {
+            color: #ff6b6b;
+        }
+        .o {
+            color: #4ecdc4;
+        }
+        .status {
             font-size: 1.5em;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-        }
-        
-        h3 {
-            color: #34495e;
-            margin: 20px 0 10px 0;
-            font-size: 1.2em;
-        }
-        
-        p {
-            margin-bottom: 15px;
-            color: #555;
-        }
-        
-        ul {
-            margin: 15px 0;
-            padding-left: 30px;
-        }
-        
-        li {
-            margin-bottom: 8px;
-            color: #555;
-        }
-        
-        .highlight {
-            background-color: #e8f4fd;
-            padding: 15px;
-            border-left: 4px solid #3498db;
             margin: 20px 0;
         }
-        
-        .contact-info {
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        
-        .last-updated {
-            text-align: center;
-            margin-top: 30px;
-            font-style: italic;
-            color: #7f8c8d;
-        }
-        
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-            
-            h1 {
-                font-size: 2em;
-            }
-            
-            h2 {
-                font-size: 1.3em;
-            }
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Privacy Policy</h1>
-        <p><strong>Tic Tac Toe</strong> - Mobile Game Application</p>
-        
-        <div class="highlight">
-            <p><strong>Last Updated:</strong> <span id="current-date"></span></p>
+        <h1>Tic Tac Toe</h1>
+        <div class="status" id="status">Player X's turn</div>
+        <div class="game-board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
         </div>
-        
-        <h2>Introduction</h2>
-        <p>Welcome to Tic Tac Toe! This privacy policy explains how we handle your information when you use our mobile game application. We are committed to protecting your privacy and ensuring transparency about our data practices.</p>
-        
-        <h2>Information We Collect</h2>
-        <h3>Local Data Storage</h3>
-        <p>Tic Tac Toe is designed as an offline game and primarily stores data locally on your device:</p>
-        <ul>
-            <li><strong>Game Preferences:</strong> Settings and preferences are stored locally using SharedPreferences</li>
-            <li><strong>Game Statistics:</strong> Your game scores and statistics are saved locally on your device</li>
-            <li><strong>Game State:</strong> Current game progress is stored temporarily during gameplay</li>
-        </ul>
-        
-        <h3>No Personal Information Collection</h3>
-        <p>We do <strong>NOT</strong> collect, store, or transmit any personal information including:</p>
-        <ul>
-            <li>Name, email address, or phone number</li>
-            <li>Location data</li>
-            <li>Device identifiers beyond what's necessary for basic app functionality</li>
-            <li>Any data that could identify you personally</li>
-        </ul>
-        
-        <h2>How We Use Information</h2>
-        <p>Since Tic Tac Toe operates primarily offline and doesn't collect personal information, we use locally stored data only to:</p>
-        <ul>
-            <li>Save your game preferences and settings</li>
-            <li>Maintain game statistics for your personal use</li>
-            <li>Provide a seamless gaming experience</li>
-        </ul>
-        
-        <h2>Data Sharing and Third Parties</h2>
-        <p><strong>We do not share your information with any third parties.</strong> Tic Tac Toe does not:</p>
-        <ul>
-            <li>Sell or rent your personal information</li>
-            <li>Share data with advertisers</li>
-            <li>Use third-party analytics services that collect personal data</li>
-            <li>Integrate with social media platforms for data sharing</li>
-        </ul>
-        
-        <h2>Data Security</h2>
-        <p>We implement appropriate security measures to protect your locally stored data:</p>
-        <ul>
-            <li>All game data is stored securely on your device</li>
-            <li>No data is transmitted over networks without your explicit consent</li>
-            <li>The app follows mobile security best practices</li>
-        </ul>
-        
-        <h2>Children's Privacy</h2>
-        <p>Tic Tac Toe is suitable for users of all ages, including children. Since we don't collect personal information, we comply with children's privacy protection regulations by design. No personal information is collected from children under any circumstances.</p>
-        
-        <h2>Your Rights and Choices</h2>
-        <p>Since we don't collect personal information, you have full control over your data:</p>
-        <ul>
-            <li><strong>Access:</strong> You can access all your game data through the app interface</li>
-            <li><strong>Deletion:</strong> You can clear all app data through your device settings</li>
-            <li><strong>Opt-out:</strong> You can simply uninstall the app to remove all data</li>
-        </ul>
-        
-        <h2>Changes to This Privacy Policy</h2>
-        <p>We may update this privacy policy from time to time. Any changes will be reflected in this document, and the "Last Updated" date will be modified accordingly. We encourage you to review this policy periodically.</p>
-        
-        <h2>Contact Information</h2>
-        <div class="contact-info">
-            <p>If you have any questions about this privacy policy or our data practices, please contact us:</p>
-            <ul>
-                <li><strong>App Name:</strong> Tic Tac Toe</li>
-                <li><strong>Version:</strong> 1.0.0</li>
-                <li><strong>Type:</strong> Offline Mobile Game</li>
-            </ul>
-            <p>This privacy policy is designed to be transparent about our commitment to your privacy while providing an enjoyable gaming experience.</p>
-        </div>
-        
-        <div class="last-updated">
-            <p>This privacy policy was created on May 2, 2026, and applies to the Tic Tac Toe mobile application.</p>
-        </div>
+        <button class="reset-btn" onclick="resetGame()">Reset Game</button>
     </div>
-    
+
     <script>
-        // Set current date
-        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
+        let currentPlayer = 'X';
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+
+        const winningConditions = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+            [0, 3, 6],
+            [1, 4, 7],
+            [2, 5, 8],
+            [0, 4, 8],
+            [2, 4, 6]
+        ];
+
+        const cells = document.querySelectorAll('.cell');
+        const statusDisplay = document.getElementById('status');
+
+        cells.forEach(cell => {
+            cell.addEventListener('click', handleCellClick);
         });
+
+        function handleCellClick(event) {
+            const cell = event.target;
+            const index = parseInt(cell.getAttribute('data-index'));
+
+            if (gameBoard[index] !== '' || !gameActive) {
+                return;
+            }
+
+            gameBoard[index] = currentPlayer;
+            cell.textContent = currentPlayer;
+            cell.classList.add(currentPlayer.toLowerCase());
+
+            checkResult();
+        }
+
+        function checkResult() {
+            let roundWon = false;
+            for (let i = 0; i < winningConditions.length; i++) {
+                const winCondition = winningConditions[i];
+                let a = gameBoard[winCondition[0]];
+                let b = gameBoard[winCondition[1]];
+                let c = gameBoard[winCondition[2]];
+                if (a === '' || b === '' || c === '') {
+                    continue;
+                }
+                if (a === b && b === c) {
+                    roundWon = true;
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                statusDisplay.textContent = `Player ${currentPlayer} wins!`;
+                gameActive = false;
+                return;
+            }
+
+            if (!gameBoard.includes('')) {
+                statusDisplay.textContent = 'Game ended in a draw!';
+                gameActive = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            statusDisplay.textContent = `Player ${currentPlayer}'s turn`;
+        }
+
+        function resetGame() {
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            gameActive = true;
+            currentPlayer = 'X';
+            statusDisplay.textContent = `Player ${currentPlayer}'s turn`;
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('x', 'o');
+            });
+        }
     </script>
 </body>
 </html>
